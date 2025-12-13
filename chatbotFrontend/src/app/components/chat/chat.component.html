@@ -1,0 +1,49 @@
+<div class="max-w-2xl mx-auto mt-10 p-4">
+  
+  <div id="chat-window" class="h-[500px] overflow-y-auto p-4 bg-gray-50 rounded-xl shadow-inner border border-gray-200">
+    <div *ngFor="let m of messages" class="mb-4 flex items-start"
+         [ngClass]="{
+           'justify-start': m.sender==='AI',
+           'justify-end': m.sender==='You'
+         }">
+
+      
+      <ng-container *ngIf="m.sender==='AI'">
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712105.png" 
+             class="w-10 h-10 rounded-full mr-3 order-1">
+        <div class="max-w-[70%] p-3 rounded-xl break-words bg-gray-200 text-gray-900 order-2">
+          <p class="text-sm font-semibold mb-1">{{ m.sender }}</p>
+          <p class="whitespace-pre-wrap">{{ m.text }}</p>
+        </div>
+      </ng-container>
+
+      
+      <ng-container *ngIf="m.sender==='You'">
+        <div class="max-w-[70%] p-3 rounded-xl break-words bg-blue-600 text-white rounded-br-none order-1">
+          <p class="text-sm font-semibold mb-1">{{ m.sender }}</p>
+          <p class="whitespace-pre-wrap">{{ m.text }}</p>
+        </div>
+        <img src="https://cdn-icons-png.flaticon.com/512/194/194938.png" 
+             class="w-10 h-10 rounded-full ml-3 order-2">
+      </ng-container>
+
+    </div>
+  </div>
+
+  <!-- Input Section -->
+  <div class="mt-4 flex gap-2">
+    <input
+      [(ngModel)]="userMessage"
+      placeholder="Type your message..."
+      class="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
+      (keyup.enter)="send()"
+    />
+
+    <button
+      (click)="send()"
+      class="px-5 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors duration-200"
+    >
+      Send
+    </button>
+  </div>
+</div>
