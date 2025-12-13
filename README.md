@@ -1,6 +1,9 @@
+## 📸 Chat Demo
+
+![Chat Demo](imageDemo/chat.PNG)
+
 # 🤖 Chatbot AI Application
 
-![Chatbot Preview](imageDemo/chat.png)
 
 A simple **full-stack chatbot application** built with **Angular (frontend)** and **Flask (backend)**, using the **Groq API** for AI-powered chat responses.
 
