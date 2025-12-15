@@ -57,7 +57,6 @@ chatbot/
 * Flask
 * Flask-CORS
 * Requests
-* python-dotenv
 
 ### AI Service
 
